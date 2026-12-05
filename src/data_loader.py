@@ -1,4 +1,4 @@
-"""Dataset download, loading, cleaning and label mapping for CICIDS2017."""
+"""Dataset download, loading, cleaning and label mapping for CIC-DDoS2019."""
 from __future__ import annotations
 
 import re
@@ -10,7 +10,7 @@ import pandas as pd
 
 from . import config as C
 
-# Columns that are exact duplicates of others in CICIDS2017
+# Columns that are exact duplicates in CICFlowMeter exports
 _DUPLICATE_COLS = re.compile(r"(\.1$|_duplicated_\d+$)")
 
 
@@ -18,7 +18,7 @@ _DUPLICATE_COLS = re.compile(r"(\.1$|_duplicated_\d+$)")
 # Download
 # ----------------------------------------------------------------------------
 def download_dataset(force: bool = False) -> None:
-    """Download the 8 CICIDS2017 MachineLearningCVE files (parquet, ~270 MB)."""
+    """Download the CIC-DDoS2019 dataset files."""
     for name in C.DATASET_FILES:
         dest = C.RAW_DIR / name
         if dest.exists() and not force:
@@ -53,7 +53,7 @@ def clean_label_text(label) -> str:
 
 
 def map_label(label: str) -> str:
-    """Map a raw CICIDS2017 label to one of the attack categories."""
+    """Map a raw CIC-DDoS2019 label to one of the attack categories."""
     label = clean_label_text(label)
     if label.lower().startswith("web attack"):
         return "WebAttack"
@@ -68,7 +68,7 @@ def read_any(path: Path | str) -> pd.DataFrame:
 
 
 def load_raw(files: list[Path] | None = None, verbose: bool = True) -> pd.DataFrame:
-    """Load and concatenate all raw CICIDS2017 files from data/raw."""
+    """Load and concatenate all raw CIC-DDoS2019 files from data/cicddos2019."""
     if files is None:
         files = sorted(C.RAW_DIR.glob("*.parquet")) + sorted(C.RAW_DIR.glob("*.csv"))
     if not files:

@@ -17,7 +17,7 @@ def main():
         "input",
         nargs="?",
         default="data/sample/sample_traffic_labeled.csv",
-        help="CSV / parquet file in CICIDS2017 (CICFlowMeter) format (default: demo sample)",
+        help="CSV / parquet file in CIC-DDoS2019 (CICFlowMeter) format (default: demo sample)",
     )
     ap.add_argument("-o", "--output", default="predictions.csv")
     ap.add_argument("--binary-model", default=None, help="default: best binary model")

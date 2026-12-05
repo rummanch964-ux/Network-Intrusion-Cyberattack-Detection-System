@@ -5,7 +5,7 @@
     python train.py --models "Decision Tree" XGBoost
 
 Steps:
- 1. Load CICIDS2017 (8 daily files, ~2.8M flows)
+ 1. Load CIC-DDoS2019 (train.csv + test.csv, 600k raw flows)
  2. Clean (inf/NaN, duplicates) and map labels -> attack categories
  3. Exploratory Data Analysis (figures in reports/figures)
  4. Class capping, stratified 80/20 split, feature selection

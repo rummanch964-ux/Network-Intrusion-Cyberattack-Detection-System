@@ -23,7 +23,7 @@ A complete Machine Learning + Cybersecurity project that analyzes network traffi
 ├── app/
 │   └── dashboard.py              # Interactive Streamlit web dashboard (9 pages)
 ├── data/
-│   ├── raw/                      # CICIDS2017 raw parquet/CSV files
+│   ├── cicddos2019/              # CIC-DDoS2019 raw CSV files (train.csv, test.csv)
 │   ├── processed/                # Held-out test sample for live simulation
 │   └── sample/                   # Demo CSV files (labeled & unlabeled)
 ├── models/
@@ -39,7 +39,7 @@ A complete Machine Learning + Cybersecurity project that analyzes network traffi
 │   ├── FINAL_PROJECT_REPORT.md   # Full academic project report
 │   └── PRESENTATION_SLIDES.md    # Ready-to-present slide deck outline
 ├── scripts/
-│   └── download_data.py          # Automated CICIDS2017 dataset downloader
+│   └── download_data.py          # Automated CIC-DDoS2019 dataset downloader
 ├── src/
 │   ├── config.py                 # Paths, attack mappings, severity, hyperparameters
 │   ├── data_loader.py            # Dataset loading, cleaning, label normalization
@@ -74,7 +74,7 @@ python scripts/download_data.py
 ```powershell
 python train.py
 ```
-This loads all 8 CICIDS2017 files, cleans them, generates EDA charts, trains all 4 algorithms for both Binary and Multiclass tasks, evaluates them, and saves the models and reports.
+This loads the CIC-DDoS2019 dataset (600,000 raw flows → 209,335 unique flows after deduplication), generates EDA charts, trains all 4 algorithms for both Binary and 12-class Multiclass tasks, evaluates them, and saves the models and reports.
 
 ### 4. Launch the Streamlit Dashboard
 ```powershell
@@ -90,8 +90,8 @@ python predict.py data/sample/sample_traffic_unlabeled.csv -o predictions.csv
 
 ## 🖥️ Dashboard Features
 
-- **🏠 Home Dashboard**: High-level security KPIs, CICIDS2017 traffic breakdown, best models, and latest scan summary.
-- **📤 Upload & Detect**: Upload any CICIDS2017/CICFlowMeter-format CSV (or test with the built-in labeled/unlabeled demo CSVs), choose models, inspect predictions, and download annotated CSV results.
+- **🏠 Home Dashboard**: High-level security KPIs, CIC-DDoS2019 traffic breakdown, best models, and latest scan summary.
+- **📤 Upload & Detect**: Upload any CIC-DDoS2019/CICFlowMeter-format CSV (or test with the built-in labeled/unlabeled demo CSVs), choose models, inspect predictions, and download annotated CSV results.
 - **📊 Traffic Analysis**: Interactive log-scale feature boxplots, 2D feature scatter plots, and top targeted destination ports.
 - **🔍 Single Flow Prediction**: Inspect individual held-out network flows, tweak key features live, and compare predictions across all 4 algorithms side-by-side.
 - **📡 Live Monitor (Simulation)**: Replays held-out flows in streaming batches to simulate a real-time SOC console.
@@ -104,6 +104,6 @@ python predict.py data/sample/sample_traffic_unlabeled.csv -o predictions.csv
 
 ## ⚠️ Limitations & Future Work
 
-- **Dataset-based detection**: Real-world enterprise traffic can differ from CICIDS2017 lab captures; periodic retraining is required.
+- **Dataset-based detection**: Real-world enterprise traffic can differ from CIC-DDoS2019 lab captures; periodic retraining is required.
 - **Zero-day attacks**: Supervised classifiers can struggle on completely unseen attack signatures (combining with unsupervised anomaly detection is a natural extension).
 - **Real-time capture**: The live monitor replays recorded flows; true real-time deployment requires a packet/flow extractor (e.g., CICFlowMeter or Zeek) feeding this model pipeline.

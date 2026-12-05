@@ -13,7 +13,7 @@ from .data_loader import map_label, normalize_columns
 
 
 class IDSPredictor:
-    """Loads trained models and predicts on raw CICIDS2017-format flow records."""
+    """Loads trained models and predicts on raw CIC-DDoS2019-format flow records."""
 
     def __init__(self):
         if not C.METADATA_FILE.exists():
