@@ -1,0 +1,1422 @@
+{
+  "results": {
+    "binary": {
+      "Decision Tree": {
+        "accuracy": 0.99949841163685,
+        "precision": 0.9997316876844647,
+        "recall": 0.9996422822393132,
+        "f1": 0.9996869829629298,
+        "false_positive_rate": 0.0010816007691383247,
+        "false_negative_rate": 0.0003577177606868181,
+        "roc_auc": 0.9994296441580974,
+        "confusion_matrix": [
+          [
+            8312,
+            9
+          ],
+          [
+            12,
+            33534
+          ]
+        ],
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9985583853916387,
+            "recall": 0.9989183992308617,
+            "f1-score": 0.9987383598678282,
+            "support": 8321.0
+          },
+          "Attack": {
+            "precision": 0.9997316876844647,
+            "recall": 0.9996422822393132,
+            "f1-score": 0.9996869829629298,
+            "support": 33546.0
+          },
+          "accuracy": 0.99949841163685,
+          "macro avg": {
+            "precision": 0.9991450365380516,
+            "recall": 0.9992803407350874,
+            "f1-score": 0.9992126714153791,
+            "support": 41867.0
+          },
+          "weighted avg": {
+            "precision": 0.9994984957103896,
+            "recall": 0.99949841163685,
+            "f1-score": 0.9994984456238718,
+            "support": 41867.0
+          }
+        },
+        "train_time_sec": 0.53,
+        "predict_time_sec": 0.01,
+        "predict_ms_per_1k": 0.189,
+        "train_rows": 167468
+      },
+      "Random Forest": {
+        "accuracy": 0.999522296797,
+        "precision": 0.9997316956832817,
+        "recall": 0.9996720920527038,
+        "f1": 0.9997018929795797,
+        "false_positive_rate": 0.0010816007691383247,
+        "false_negative_rate": 0.0003279079472962499,
+        "roc_auc": 0.9998775365147287,
+        "confusion_matrix": [
+          [
+            8312,
+            9
+          ],
+          [
+            11,
+            33535
+          ]
+        ],
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9986783611678481,
+            "recall": 0.9989183992308617,
+            "f1-score": 0.9987983657774573,
+            "support": 8321.0
+          },
+          "Attack": {
+            "precision": 0.9997316956832817,
+            "recall": 0.9996720920527038,
+            "f1-score": 0.9997018929795797,
+            "support": 33546.0
+          },
+          "accuracy": 0.999522296797,
+          "macro avg": {
+            "precision": 0.9992050284255649,
+            "recall": 0.9992952456417827,
+            "f1-score": 0.9992501293785185,
+            "support": 41867.0
+          },
+          "weighted avg": {
+            "precision": 0.9995223471151272,
+            "recall": 0.999522296797,
+            "f1-score": 0.999522318377892,
+            "support": 41867.0
+          }
+        },
+        "train_time_sec": 7.18,
+        "predict_time_sec": 0.28,
+        "predict_ms_per_1k": 6.711,
+        "train_rows": 167468
+      },
+      "SVM": {
+        "accuracy": 0.9983996942699501,
+        "precision": 0.9994331234895725,
+        "recall": 0.9985691289572527,
+        "f1": 0.9990009394151768,
+        "false_positive_rate": 0.002283379401514241,
+        "false_negative_rate": 0.0014308710427472723,
+        "roc_auc": 0.9992292008377012,
+        "confusion_matrix": [
+          [
+            8302,
+            19
+          ],
+          [
+            48,
+            33498
+          ]
+        ],
+        "classification_report": {
+          "Normal": {
+            "precision": 0.994251497005988,
+            "recall": 0.9977166205984858,
+            "f1-score": 0.9959810449283186,
+            "support": 8321.0
+          },
+          "Attack": {
+            "precision": 0.9994331234895725,
+            "recall": 0.9985691289572527,
+            "f1-score": 0.9990009394151768,
+            "support": 33546.0
+          },
+          "accuracy": 0.9983996942699501,
+          "macro avg": {
+            "precision": 0.9968423102477802,
+            "recall": 0.9981428747778692,
+            "f1-score": 0.9974909921717476,
+            "support": 41867.0
+          },
+          "weighted avg": {
+            "precision": 0.9984032834253236,
+            "recall": 0.9983996942699501,
+            "f1-score": 0.9984007401645701,
+            "support": 41867.0
+          }
+        },
+        "train_time_sec": 3.89,
+        "predict_time_sec": 2.37,
+        "predict_ms_per_1k": 56.583,
+        "train_rows": 30000
+      },
+      "XGBoost": {
+        "accuracy": 0.99973726323835,
+        "precision": 0.9998509464897898,
+        "recall": 0.9998211411196566,
+        "f1": 0.9998360435825968,
+        "false_positive_rate": 0.0006008893161879582,
+        "false_negative_rate": 0.00017885888034340904,
+        "roc_auc": 0.9999980547135355,
+        "confusion_matrix": [
+          [
+            8316,
+            5
+          ],
+          [
+            6,
+            33540
+          ]
+        ],
+        "classification_report": {
+          "Normal": {
+            "precision": 0.9992790194664743,
+            "recall": 0.999399110683812,
+            "f1-score": 0.9993390614672836,
+            "support": 8321.0
+          },
+          "Attack": {
+            "precision": 0.9998509464897898,
+            "recall": 0.9998211411196566,
+            "f1-score": 0.9998360435825968,
+            "support": 33546.0
+          },
+          "accuracy": 0.99973726323835,
+          "macro avg": {
+            "precision": 0.9995649829781321,
+            "recall": 0.9996101259017343,
+            "f1-score": 0.9995875525249402,
+            "support": 41867.0
+          },
+          "weighted avg": {
+            "precision": 0.9997372768989184,
+            "recall": 0.99973726323835,
+            "f1-score": 0.9997372691735987,
+            "support": 41867.0
+          }
+        },
+        "train_time_sec": 3.2,
+        "predict_time_sec": 0.17,
+        "predict_ms_per_1k": 3.976,
+        "train_rows": 167468
+      }
+    },
+    "multiclass": {
+      "Decision Tree": {
+        "accuracy": 0.8084171304368596,
+        "precision": 0.687348415277164,
+        "recall": 0.7128144710581398,
+        "f1": 0.6959933758385096,
+        "precision_weighted": 0.8114891755416214,
+        "recall_weighted": 0.8084171304368596,
+        "f1_weighted": 0.8090686541804946,
+        "confusion_matrix": [
+          [
+            503,
+            266,
+            147,
+            10,
+            32,
+            84,
+            17,
+            3,
+            3,
+            0,
+            0,
+            8
+          ],
+          [
+            206,
+            312,
+            10,
+            0,
+            5,
+            94,
+            2,
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            225,
+            32,
+            1911,
+            1,
+            164,
+            49,
+            30,
+            8,
+            0,
+            0,
+            5,
+            4
+          ],
+          [
+            22,
+            0,
+            7,
+            9088,
+            4,
+            0,
+            6,
+            2,
+            4,
+            1,
+            0,
+            4
+          ],
+          [
+            24,
+            5,
+            70,
+            0,
+            134,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            131,
+            191,
+            21,
+            1,
+            44,
+            837,
+            14,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            34,
+            13,
+            59,
+            2,
+            17,
+            45,
+            2350,
+            1937,
+            0,
+            0,
+            0,
+            315
+          ],
+          [
+            31,
+            1,
+            51,
+            1,
+            11,
+            1,
+            2464,
+            1923,
+            0,
+            1,
+            1,
+            307
+          ],
+          [
+            3,
+            1,
+            2,
+            2,
+            3,
+            2,
+            0,
+            0,
+            8306,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1016,
+            0,
+            92
+          ],
+          [
+            2,
+            0,
+            4,
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            16,
+            5372,
+            15
+          ],
+          [
+            15,
+            3,
+            5,
+            0,
+            2,
+            6,
+            276,
+            192,
+            3,
+            110,
+            3,
+            2094
+          ]
+        ],
+        "classification_report": {
+          "DrDoS_DNS": {
+            "precision": 0.4205685618729097,
+            "recall": 0.46877912395153776,
+            "f1-score": 0.44336712208021156,
+            "support": 1073.0
+          },
+          "DrDoS_LDAP": {
+            "precision": 0.37772397094430993,
+            "recall": 0.4936708860759494,
+            "f1-score": 0.4279835390946502,
+            "support": 632.0
+          },
+          "DrDoS_MSSQL": {
+            "precision": 0.8352272727272727,
+            "recall": 0.7867435158501441,
+            "f1-score": 0.8102607589569641,
+            "support": 2429.0
+          },
+          "DrDoS_NTP": {
+            "precision": 0.9981328940142778,
+            "recall": 0.9945283431823156,
+            "f1-score": 0.9963273584388532,
+            "support": 9138.0
+          },
+          "DrDoS_NetBIOS": {
+            "precision": 0.32057416267942584,
+            "recall": 0.5630252100840336,
+            "f1-score": 0.40853658536585363,
+            "support": 238.0
+          },
+          "DrDoS_SNMP": {
+            "precision": 0.7459893048128342,
+            "recall": 0.675,
+            "f1-score": 0.7087214225232854,
+            "support": 1240.0
+          },
+          "DrDoS_SSDP": {
+            "precision": 0.45551463461911224,
+            "recall": 0.49245599329421624,
+            "f1-score": 0.4732655321719867,
+            "support": 4772.0
+          },
+          "DrDoS_UDP": {
+            "precision": 0.47271386430678464,
+            "recall": 0.40129382303839733,
+            "f1-score": 0.4340857787810384,
+            "support": 4792.0
+          },
+          "Normal": {
+            "precision": 0.9986774077191295,
+            "recall": 0.9981973320514361,
+            "f1-score": 0.9984373121769443,
+            "support": 8321.0
+          },
+          "Syn": {
+            "precision": 0.8881118881118881,
+            "recall": 0.9144914491449145,
+            "f1-score": 0.9011086474501109,
+            "support": 1111.0
+          },
+          "TFTP": {
+            "precision": 0.9981419546636938,
+            "recall": 0.9926090169992609,
+            "f1-score": 0.9953677969242172,
+            "support": 5412.0
+          },
+          "UDP-lag": {
+            "precision": 0.7368050668543279,
+            "recall": 0.7729789590254706,
+            "f1-score": 0.7544586560980003,
+            "support": 2709.0
+          },
+          "accuracy": 0.8084171304368596,
+          "macro avg": {
+            "precision": 0.687348415277164,
+            "recall": 0.7128144710581398,
+            "f1-score": 0.6959933758385096,
+            "support": 41867.0
+          },
+          "weighted avg": {
+            "precision": 0.8114891755416214,
+            "recall": 0.8084171304368596,
+            "f1-score": 0.8090686541804946,
+            "support": 41867.0
+          }
+        },
+        "train_time_sec": 1.51,
+        "predict_time_sec": 0.02,
+        "predict_ms_per_1k": 0.405,
+        "train_rows": 167468
+      },
+      "Random Forest": {
+        "accuracy": 0.7933933647025103,
+        "precision": 0.6681473815325903,
+        "recall": 0.6784032437808105,
+        "f1": 0.6724292368062357,
+        "precision_weighted": 0.7950838648108767,
+        "recall_weighted": 0.7933933647025103,
+        "f1_weighted": 0.7941303226461611,
+        "confusion_matrix": [
+          [
+            491,
+            234,
+            158,
+            10,
+            24,
+            111,
+            15,
+            19,
+            3,
+            0,
+            0,
+            8
+          ],
+          [
+            225,
+            247,
+            14,
+            0,
+            4,
+            136,
+            2,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            203,
+            28,
+            1939,
+            3,
+            124,
+            53,
+            36,
+            30,
+            0,
+            0,
+            5,
+            8
+          ],
+          [
+            17,
+            0,
+            11,
+            9099,
+            3,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0,
+            3
+          ],
+          [
+            30,
+            4,
+            76,
+            0,
+            97,
+            27,
+            1,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            115,
+            191,
+            41,
+            1,
+            39,
+            818,
+            31,
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            34,
+            15,
+            54,
+            3,
+            12,
+            48,
+            1890,
+            2443,
+            0,
+            0,
+            0,
+            273
+          ],
+          [
+            32,
+            1,
+            49,
+            2,
+            13,
+            0,
+            2494,
+            1930,
+            0,
+            0,
+            0,
+            271
+          ],
+          [
+            5,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            8312,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            989,
+            3,
+            117
+          ],
+          [
+            2,
+            0,
+            4,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2,
+            18,
+            5371,
+            13
+          ],
+          [
+            11,
+            1,
+            5,
+            0,
+            1,
+            7,
+            260,
+            278,
+            3,
+            95,
+            14,
+            2034
+          ]
+        ],
+        "classification_report": {
+          "DrDoS_DNS": {
+            "precision": 0.42145922746781117,
+            "recall": 0.4575955265610438,
+            "f1-score": 0.4387846291331546,
+            "support": 1073.0
+          },
+          "DrDoS_LDAP": {
+            "precision": 0.34257975034674065,
+            "recall": 0.39082278481012656,
+            "f1-score": 0.36511456023651145,
+            "support": 632.0
+          },
+          "DrDoS_MSSQL": {
+            "precision": 0.8244047619047619,
+            "recall": 0.7982708933717579,
+            "f1-score": 0.8111273792093704,
+            "support": 2429.0
+          },
+          "DrDoS_NTP": {
+            "precision": 0.997587983773709,
+            "recall": 0.9957321076822062,
+            "f1-score": 0.996659181773372,
+            "support": 9138.0
+          },
+          "DrDoS_NetBIOS": {
+            "precision": 0.3050314465408805,
+            "recall": 0.40756302521008403,
+            "f1-score": 0.3489208633093525,
+            "support": 238.0
+          },
+          "DrDoS_SNMP": {
+            "precision": 0.6810990840965861,
+            "recall": 0.6596774193548387,
+            "f1-score": 0.6702171241294551,
+            "support": 1240.0
+          },
+          "DrDoS_SSDP": {
+            "precision": 0.3994082840236686,
+            "recall": 0.39606035205364626,
+            "f1-score": 0.3977272727272727,
+            "support": 4772.0
+          },
+          "DrDoS_UDP": {
+            "precision": 0.41011474713132173,
+            "recall": 0.40275459098497496,
+            "f1-score": 0.4064013476521373,
+            "support": 4792.0
+          },
+          "Normal": {
+            "precision": 0.9985583853916387,
+            "recall": 0.9989183992308617,
+            "f1-score": 0.9987383598678282,
+            "support": 8321.0
+          },
+          "Syn": {
+            "precision": 0.8966455122393472,
+            "recall": 0.8901890189018902,
+            "f1-score": 0.8934056007226739,
+            "support": 1111.0
+          },
+          "TFTP": {
+            "precision": 0.995551436515292,
+            "recall": 0.9924242424242424,
+            "f1-score": 0.9939853798463959,
+            "support": 5412.0
+          },
+          "UDP-lag": {
+            "precision": 0.7453279589593258,
+            "recall": 0.7508305647840532,
+            "f1-score": 0.7480691430673042,
+            "support": 2709.0
+          },
+          "accuracy": 0.7933933647025103,
+          "macro avg": {
+            "precision": 0.6681473815325903,
+            "recall": 0.6784032437808105,
+            "f1-score": 0.6724292368062357,
+            "support": 41867.0
+          },
+          "weighted avg": {
+            "precision": 0.7950838648108767,
+            "recall": 0.7933933647025103,
+            "f1-score": 0.7941303226461611,
+            "support": 41867.0
+          }
+        },
+        "train_time_sec": 11.45,
+        "predict_time_sec": 0.93,
+        "predict_ms_per_1k": 22.268,
+        "train_rows": 167468
+      },
+      "SVM": {
+        "accuracy": 0.8131463921465594,
+        "precision": 0.6959392967641266,
+        "recall": 0.7063120798360633,
+        "f1": 0.6900048953853165,
+        "precision_weighted": 0.8165254833263433,
+        "recall_weighted": 0.8131463921465594,
+        "f1_weighted": 0.8110734058955457,
+        "confusion_matrix": [
+          [
+            233,
+            307,
+            244,
+            15,
+            82,
+            189,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            72,
+            351,
+            16,
+            0,
+            0,
+            190,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            13,
+            2244,
+            1,
+            32,
+            128,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            5,
+            1,
+            22,
+            9064,
+            17,
+            0,
+            6,
+            0,
+            20,
+            0,
+            0,
+            3
+          ],
+          [
+            24,
+            1,
+            80,
+            4,
+            121,
+            6,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            84,
+            156,
+            13,
+            0,
+            29,
+            956,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            6,
+            228,
+            88,
+            46,
+            66,
+            2318,
+            2012,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            1,
+            219,
+            56,
+            40,
+            2,
+            2205,
+            2257,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            1,
+            0,
+            3,
+            27,
+            0,
+            6,
+            1,
+            8274,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            949,
+            0,
+            159
+          ],
+          [
+            1,
+            0,
+            34,
+            5,
+            4,
+            0,
+            0,
+            2,
+            2,
+            19,
+            5334,
+            11
+          ],
+          [
+            6,
+            2,
+            51,
+            0,
+            6,
+            9,
+            255,
+            372,
+            13,
+            52,
+            0,
+            1943
+          ]
+        ],
+        "classification_report": {
+          "DrDoS_DNS": {
+            "precision": 0.5154867256637168,
+            "recall": 0.21714818266542404,
+            "f1-score": 0.3055737704918033,
+            "support": 1073.0
+          },
+          "DrDoS_LDAP": {
+            "precision": 0.41835518474374256,
+            "recall": 0.555379746835443,
+            "f1-score": 0.4772263766145479,
+            "support": 632.0
+          },
+          "DrDoS_MSSQL": {
+            "precision": 0.7119289340101523,
+            "recall": 0.92383696994648,
+            "f1-score": 0.8041569611180792,
+            "support": 2429.0
+          },
+          "DrDoS_NTP": {
+            "precision": 0.9813772195755739,
+            "recall": 0.9919019479098271,
+            "f1-score": 0.9866115162729945,
+            "support": 9138.0
+          },
+          "DrDoS_NetBIOS": {
+            "precision": 0.2995049504950495,
+            "recall": 0.5084033613445378,
+            "f1-score": 0.37694704049844235,
+            "support": 238.0
+          },
+          "DrDoS_SNMP": {
+            "precision": 0.6183699870633894,
+            "recall": 0.7709677419354839,
+            "f1-score": 0.6862885857860732,
+            "support": 1240.0
+          },
+          "DrDoS_SSDP": {
+            "precision": 0.4838238363598414,
+            "recall": 0.48575020955574183,
+            "f1-score": 0.484785109275332,
+            "support": 4772.0
+          },
+          "DrDoS_UDP": {
+            "precision": 0.4860034453057709,
+            "recall": 0.4709933222036728,
+            "f1-score": 0.4783806697753285,
+            "support": 4792.0
+          },
+          "Normal": {
+            "precision": 0.9943516404278332,
+            "recall": 0.9943516404278332,
+            "f1-score": 0.9943516404278332,
+            "support": 8321.0
+          },
+          "Syn": {
+            "precision": 0.9249512670565302,
+            "recall": 0.8541854185418541,
+            "f1-score": 0.8881609733270941,
+            "support": 1111.0
+          },
+          "TFTP": {
+            "precision": 0.998876404494382,
+            "recall": 0.9855875831485588,
+            "f1-score": 0.9921875,
+            "support": 5412.0
+          },
+          "UDP-lag": {
+            "precision": 0.918241965973535,
+            "recall": 0.7172388335179033,
+            "f1-score": 0.8053886010362694,
+            "support": 2709.0
+          },
+          "accuracy": 0.8131463921465594,
+          "macro avg": {
+            "precision": 0.6959392967641266,
+            "recall": 0.7063120798360633,
+            "f1-score": 0.6900048953853165,
+            "support": 41867.0
+          },
+          "weighted avg": {
+            "precision": 0.8165254833263433,
+            "recall": 0.8131463921465594,
+            "f1-score": 0.8110734058955457,
+            "support": 41867.0
+          }
+        },
+        "train_time_sec": 37.26,
+        "predict_time_sec": 104.76,
+        "predict_ms_per_1k": 2502.28,
+        "train_rows": 30130
+      },
+      "XGBoost": {
+        "accuracy": 0.8309886067786084,
+        "precision": 0.7244322279563811,
+        "recall": 0.7449667077459955,
+        "f1": 0.7326323358387024,
+        "precision_weighted": 0.830983298429922,
+        "recall_weighted": 0.8309886067786084,
+        "f1_weighted": 0.8304469907878894,
+        "confusion_matrix": [
+          [
+            517,
+            196,
+            159,
+            11,
+            34,
+            133,
+            8,
+            7,
+            2,
+            0,
+            0,
+            6
+          ],
+          [
+            130,
+            352,
+            11,
+            0,
+            3,
+            133,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            62,
+            18,
+            2164,
+            2,
+            94,
+            71,
+            5,
+            7,
+            0,
+            0,
+            3,
+            3
+          ],
+          [
+            23,
+            0,
+            6,
+            9097,
+            3,
+            0,
+            3,
+            0,
+            0,
+            1,
+            0,
+            5
+          ],
+          [
+            29,
+            5,
+            65,
+            0,
+            119,
+            13,
+            3,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            51,
+            129,
+            14,
+            2,
+            31,
+            1006,
+            5,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            26,
+            6,
+            78,
+            2,
+            19,
+            57,
+            2317,
+            2077,
+            0,
+            0,
+            0,
+            190
+          ],
+          [
+            32,
+            1,
+            68,
+            0,
+            19,
+            1,
+            2113,
+            2403,
+            0,
+            1,
+            1,
+            153
+          ],
+          [
+            4,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            8315,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1072,
+            3,
+            35
+          ],
+          [
+            2,
+            0,
+            3,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            18,
+            5372,
+            14
+          ],
+          [
+            16,
+            0,
+            11,
+            0,
+            0,
+            8,
+            200,
+            276,
+            2,
+            139,
+            0,
+            2057
+          ]
+        ],
+        "classification_report": {
+          "DrDoS_DNS": {
+            "precision": 0.5795964125560538,
+            "recall": 0.48182665424044735,
+            "f1-score": 0.5262086513994911,
+            "support": 1073.0
+          },
+          "DrDoS_LDAP": {
+            "precision": 0.49787835926449786,
+            "recall": 0.5569620253164557,
+            "f1-score": 0.5257654966392831,
+            "support": 632.0
+          },
+          "DrDoS_MSSQL": {
+            "precision": 0.8387596899224806,
+            "recall": 0.890901605599012,
+            "f1-score": 0.8640447195048911,
+            "support": 2429.0
+          },
+          "DrDoS_NTP": {
+            "precision": 0.9979157525230364,
+            "recall": 0.9955132414094988,
+            "f1-score": 0.996713049194697,
+            "support": 9138.0
+          },
+          "DrDoS_NetBIOS": {
+            "precision": 0.3684210526315789,
+            "recall": 0.5,
+            "f1-score": 0.42424242424242425,
+            "support": 238.0
+          },
+          "DrDoS_SNMP": {
+            "precision": 0.7069571328179901,
+            "recall": 0.8112903225806452,
+            "f1-score": 0.7555388659406684,
+            "support": 1240.0
+          },
+          "DrDoS_SSDP": {
+            "precision": 0.4978513107004727,
+            "recall": 0.4855406538139145,
+            "f1-score": 0.4916189263738595,
+            "support": 4772.0
+          },
+          "DrDoS_UDP": {
+            "precision": 0.5034569453174105,
+            "recall": 0.5014607679465777,
+            "f1-score": 0.502456874019864,
+            "support": 4792.0
+          },
+          "Normal": {
+            "precision": 0.9990388081220714,
+            "recall": 0.9992789328205745,
+            "f1-score": 0.9991588560442202,
+            "support": 8321.0
+          },
+          "Syn": {
+            "precision": 0.8701298701298701,
+            "recall": 0.9648964896489649,
+            "f1-score": 0.9150661545027742,
+            "support": 1111.0
+          },
+          "TFTP": {
+            "precision": 0.998698642870422,
+            "recall": 0.9926090169992609,
+            "f1-score": 0.9956445185802983,
+            "support": 5412.0
+          },
+          "UDP-lag": {
+            "precision": 0.8344827586206897,
+            "recall": 0.7593207825765965,
+            "f1-score": 0.795129493621956,
+            "support": 2709.0
+          },
+          "accuracy": 0.8309886067786084,
+          "macro avg": {
+            "precision": 0.7244322279563811,
+            "recall": 0.7449667077459955,
+            "f1-score": 0.7326323358387024,
+            "support": 41867.0
+          },
+          "weighted avg": {
+            "precision": 0.830983298429922,
+            "recall": 0.8309886067786084,
+            "f1-score": 0.8304469907878894,
+            "support": 41867.0
+          }
+        },
+        "train_time_sec": 46.24,
+        "predict_time_sec": 1.51,
+        "predict_ms_per_1k": 36.061,
+        "train_rows": 167468
+      }
+    }
+  },
+  "best_models": {
+    "binary": "XGBoost",
+    "multiclass": "XGBoost"
+  },
+  "feature_importance": {
+    "binary": {
+      "Decision Tree": {
+        "Packet Length Mean": 0.66364,
+        "Flow IAT Mean": 0.16947,
+        "Init_Win_bytes_forward": 0.12113,
+        "ACK Flag Count": 0.0274,
+        "Flow Duration": 0.01229,
+        "min_seg_size_forward": 0.00282,
+        "Subflow Fwd Packets": 0.0009,
+        "Packet Length Std": 0.00084,
+        "Fwd Header Length": 0.00079,
+        "Flow Packets/s": 0.00041,
+        "Subflow Fwd Bytes": 0.00031,
+        "Fwd Packet Length Std": 1e-05,
+        "Packet Length Variance": 0.0
+      },
+      "Random Forest": {
+        "Packet Length Mean": 0.29747,
+        "Subflow Fwd Bytes": 0.15585,
+        "Init_Win_bytes_forward": 0.09886,
+        "Subflow Fwd Packets": 0.07557,
+        "Flow Packets/s": 0.07042,
+        "Flow IAT Mean": 0.06823,
+        "Packet Length Std": 0.04338,
+        "Packet Length Variance": 0.03782,
+        "min_seg_size_forward": 0.03681,
+        "Flow Duration": 0.03664,
+        "ACK Flag Count": 0.03656,
+        "Fwd Header Length": 0.02618,
+        "Fwd Packet Length Std": 0.01621
+      },
+      "XGBoost": {
+        "Packet Length Mean": 0.44426000118255615,
+        "Flow IAT Mean": 0.15443000197410583,
+        "Init_Win_bytes_forward": 0.10666999965906143,
+        "ACK Flag Count": 0.09820999950170517,
+        "Subflow Fwd Bytes": 0.06109999865293503,
+        "Packet Length Variance": 0.05823000147938728,
+        "Packet Length Std": 0.02652999944984913,
+        "Flow Packets/s": 0.015549999661743641,
+        "Subflow Fwd Packets": 0.009089999832212925,
+        "Flow Duration": 0.008009999990463257,
+        "Fwd Packet Length Std": 0.006949999835342169,
+        "Fwd Header Length": 0.0059899999760091305,
+        "min_seg_size_forward": 0.004980000201612711
+      }
+    },
+    "multiclass": {
+      "Decision Tree": {
+        "Flow IAT Mean": 0.23182,
+        "Packet Length Mean": 0.22667,
+        "Subflow Fwd Bytes": 0.16366,
+        "Fwd Packet Length Std": 0.09685,
+        "Flow Duration": 0.09397,
+        "Flow Packets/s": 0.06489,
+        "Init_Win_bytes_forward": 0.03718,
+        "Fwd Header Length": 0.03323,
+        "min_seg_size_forward": 0.02289,
+        "ACK Flag Count": 0.0144,
+        "Subflow Fwd Packets": 0.01089,
+        "Packet Length Variance": 0.00272,
+        "Packet Length Std": 0.00082
+      },
+      "Random Forest": {
+        "Packet Length Mean": 0.16362,
+        "Subflow Fwd Bytes": 0.15146,
+        "Flow Duration": 0.13522,
+        "Flow Packets/s": 0.13114,
+        "Flow IAT Mean": 0.11623,
+        "Subflow Fwd Packets": 0.0754,
+        "Fwd Header Length": 0.05778,
+        "min_seg_size_forward": 0.03719,
+        "Init_Win_bytes_forward": 0.03298,
+        "Packet Length Std": 0.02849,
+        "Fwd Packet Length Std": 0.02683,
+        "Packet Length Variance": 0.02412,
+        "ACK Flag Count": 0.01953
+      },
+      "XGBoost": {
+        "ACK Flag Count": 0.3275499939918518,
+        "Packet Length Variance": 0.15390999615192413,
+        "Fwd Packet Length Std": 0.14776000380516052,
+        "Packet Length Std": 0.09763000160455704,
+        "Subflow Fwd Packets": 0.0638900026679039,
+        "Init_Win_bytes_forward": 0.056859999895095825,
+        "Packet Length Mean": 0.04194999858736992,
+        "Subflow Fwd Bytes": 0.035349998623132706,
+        "Flow Duration": 0.024170000106096268,
+        "Flow Packets/s": 0.021490000188350677,
+        "Flow IAT Mean": 0.018370000645518303,
+        "Fwd Header Length": 0.00571999978274107,
+        "min_seg_size_forward": 0.0053400001488626
+      }
+    }
+  },
+  "eda": {
+    "raw_label_counts": {
+      "DrDoS_DNS": 50000,
+      "DrDoS_LDAP": 50000,
+      "Syn": 50000,
+      "DrDoS_UDP": 50000,
+      "DrDoS_MSSQL": 50000,
+      "DrDoS_NetBIOS": 50000,
+      "DrDoS_SSDP": 50000,
+      "UDP-lag": 50000,
+      "BENIGN": 50000,
+      "DrDoS_SNMP": 50000,
+      "DrDoS_NTP": 50000,
+      "TFTP": 50000
+    },
+    "category_counts": {
+      "DrDoS_NTP": 45689,
+      "Normal": 41604,
+      "TFTP": 27059,
+      "DrDoS_UDP": 23960,
+      "DrDoS_SSDP": 23860,
+      "UDP-lag": 13548,
+      "DrDoS_MSSQL": 12146,
+      "DrDoS_SNMP": 6199,
+      "Syn": 5555,
+      "DrDoS_DNS": 5365,
+      "DrDoS_LDAP": 3161,
+      "DrDoS_NetBIOS": 1189
+    },
+    "binary_counts": {
+      "Attack": 167731,
+      "Normal": 41604
+    }
+  }
+}

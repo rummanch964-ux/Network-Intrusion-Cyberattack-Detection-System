@@ -1,0 +1,34 @@
+{
+  "raw_label_counts": {
+    "DrDoS_DNS": 50000,
+    "DrDoS_LDAP": 50000,
+    "Syn": 50000,
+    "DrDoS_UDP": 50000,
+    "DrDoS_MSSQL": 50000,
+    "DrDoS_NetBIOS": 50000,
+    "DrDoS_SSDP": 50000,
+    "UDP-lag": 50000,
+    "BENIGN": 50000,
+    "DrDoS_SNMP": 50000,
+    "DrDoS_NTP": 50000,
+    "TFTP": 50000
+  },
+  "category_counts": {
+    "DrDoS_NTP": 45689,
+    "Normal": 41604,
+    "TFTP": 27059,
+    "DrDoS_UDP": 23960,
+    "DrDoS_SSDP": 23860,
+    "UDP-lag": 13548,
+    "DrDoS_MSSQL": 12146,
+    "DrDoS_SNMP": 6199,
+    "Syn": 5555,
+    "DrDoS_DNS": 5365,
+    "DrDoS_LDAP": 3161,
+    "DrDoS_NetBIOS": 1189
+  },
+  "binary_counts": {
+    "Attack": 167731,
+    "Normal": 41604
+  }
+}
