@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisFlow · Network Intrusion &amp; Cyberattack Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-top: #F5FBF9;
+      --bg-bot: #E7F4EF;
+      --surface: #FFFFFF;
+      --surface-soft: #F7FCFA;
+      --border: #D9EAE3;
+      --border-strong: #BFE0D4;
+      --text: #111827;
+      --text-muted: #5B6B65;
+      --emerald: #0E7A5F;
+      --emerald-hover: #0B624C;
+      --emerald-soft: #E5F5EF;
+      --emerald-dark: #0A4F3E;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --safe: #059669;
+      --safe-bg: #ECFDF5;
+      --safe-border: #A7F3D0;
+      --shadow-sm: 0 2px 8px rgba(14, 122, 95, 0.05);
+      --shadow-md: 0 10px 30px rgba(14, 122, 95, 0.09);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.large-text { font-size: 18px; }
+    code, .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Top Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      text-decoration: none; color: var(--text);
+    }
+    .nav-brand-text { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.025em; }
+    .nav-brand-text span { color: var(--emerald); }
+
+    .nav-center { display: flex; align-items: center; gap: 6px; }
+    .nav-tab {
+      background: transparent; border: none; padding: 8px 15px; border-radius: 10px;
+      font-family: inherit; font-size: 0.9rem; font-weight: 600; color: var(--text-muted);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .15s;
+    }
+    .nav-tab:hover { background: var(--emerald-soft); color: var(--emerald); }
+    .nav-tab.active { background: var(--emerald-soft); color: var(--emerald); }
+    .nav-badge {
+      background: var(--emerald); color: #fff; font-size: 0.72rem; font-weight: 700;
+      padding: 1px 7px; border-radius: 999px;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      font-family: inherit; font-size: 0.88rem; font-weight: 600; padding: 8px 14px;
+      border-radius: 10px; cursor: pointer; transition: all .15s;
+    }
+    .btn-ghost:hover { background: var(--emerald-soft); color: var(--emerald); }
+    .btn-outline {
+      background: #fff; border: 1px solid var(--border-strong); color: var(--text);
+      font-family: inherit; font-size: 0.85rem; font-weight: 600; padding: 7px 13px;
+      border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all .15s;
+    }
+    .btn-outline:hover { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+    .btn-primary {
+      background: var(--emerald); border: 1px solid var(--emerald); color: #fff;
+      font-family: inherit; font-size: 0.92rem; font-weight: 700; padding: 10px 20px;
+      border-radius: 11px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 14px rgba(14, 122, 95, 0.24); transition: all .15s;
+    }
+    .btn-primary:hover { background: var(--emerald-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-dark-pill {
+      background: var(--emerald-dark); border: none; color: #fff;
+      font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 8px 16px;
+      border-radius: 10px; cursor: pointer; transition: all .15s;
+    }
+    .btn-dark-pill:hover { background: var(--emerald); }
+    .user-pill {
+      background: var(--emerald-soft); color: var(--emerald-dark);
+      border: 1px solid var(--border-strong); font-size: 0.84rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* Views & Transitions */
+    .view { display: none; animation: fadeIn .24s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 32px 22px 64px 22px; }
+    .container-narrow { max-width: 440px; margin: 0 auto; padding: 48px 20px; }
+
+    /* Landing Hero (matches ScamShield reference) */
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 40px 20px;
+    }
+    .hero-icon {
+      filter: drop-shadow(0 12px 24px rgba(14, 122, 95, 0.24));
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.1rem); font-weight: 800;
+      letter-spacing: -0.04em; margin: 0 0 14px 0; line-height: 1.05;
+    }
+    .hero-title span { color: var(--emerald); }
+    .hero-sub {
+      font-size: 1.12rem; color: var(--text-muted); max-width: 520px;
+      line-height: 1.6; margin: 0 0 30px 0;
+    }
+    .hero-cta {
+      padding: 15px 34px; font-size: 1rem; border-radius: 13px; letter-spacing: 0.02em;
+    }
+    .hero-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 28px;
+      margin-top: 46px; color: var(--text-muted); font-size: 0.88rem; font-weight: 600;
+    }
+    .hero-strip-item { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* Auth Card */
+    .auth-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 34px 32px; box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .auth-title { font-size: 1.55rem; font-weight: 800; margin: 14px 0 4px 0; letter-spacing: -0.02em; }
+    .auth-sub { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 24px 0; }
+    .field { text-align: left; margin-bottom: 15px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: #374151; margin-bottom: 6px; }
+    .input {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--surface-soft);
+      font-family: inherit; font-size: 0.92rem; color: var(--text); outline: none;
+      transition: border-color .15s, background .15s;
+    }
+    .input:focus { border-color: var(--emerald); background: #fff; box-shadow: 0 0 0 3px rgba(14,122,95,.12); }
+    .auth-footer { margin-top: 18px; font-size: 0.85rem; color: var(--text-muted); }
+    .auth-link { color: var(--emerald); font-weight: 700; cursor: pointer; text-decoration: none; }
+    .auth-link:hover { text-decoration: underline; }
+    .error-msg {
+      background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger);
+      padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; text-align: left;
+    }
+
+    /* Scanner Page */
+    .section-head { text-align: center; margin-bottom: 26px; }
+    .section-head h1 { font-size: 2rem; font-weight: 800; margin: 0 0 6px 0; letter-spacing: -0.03em; }
+    .section-head p { font-size: 0.96rem; color: var(--text-muted); margin: 0; }
+
+    .mode-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px;
+    }
+    .mode-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 16px; cursor: pointer; text-align: left;
+      box-shadow: var(--shadow-sm); transition: all .18s;
+    }
+    .mode-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+    .mode-card.active {
+      background: var(--emerald); border-color: var(--emerald); color: #fff;
+      box-shadow: 0 10px 24px rgba(14, 122, 95, 0.28);
+    }
+    .mode-card-title { font-size: 0.96rem; font-weight: 700; margin: 10px 0 3px 0; }
+    .mode-card-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .mode-card.active .mode-card-sub { color: rgba(255, 255, 255, 0.85); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow-sm); margin-bottom: 18px;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border-strong); border-radius: 14px;
+      background: var(--surface-soft); padding: 34px 20px; text-align: center;
+      cursor: pointer; transition: all .18s; margin-bottom: 18px;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--emerald); background: var(--emerald-soft); }
+    .dropzone-title { font-size: 1rem; font-weight: 700; margin: 10px 0 4px 0; }
+    .dropzone-sub { font-size: 0.84rem; color: var(--text-muted); }
+
+    .demo-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .demo-chip {
+      background: var(--surface-soft); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 8px 13px; font-family: inherit; font-size: 0.83rem; font-weight: 600;
+      color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: all .15s;
+    }
+    .demo-chip:hover { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-dark); }
+    .chip-tag {
+      font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: #FEE2E2; color: #B91C1C;
+    }
+    .chip-tag.green { background: var(--safe-bg); color: var(--safe); }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    /* Result Page (matches ScamShield circular gauge + What You Should Do Next) */
+    .result-hero {
+      border-radius: 18px; padding: 26px 28px; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+    }
+    .result-hero.ATTACK { background: var(--danger-bg); border: 1px solid var(--danger-border); }
+    .result-hero.MEDIUM { background: var(--warn-bg); border: 1px solid var(--warn-border); }
+    .result-hero.SAFE { background: var(--safe-bg); border: 1px solid var(--safe-border); }
+
+    .gauge-wrap { position: relative; width: 108px; height: 108px; flex-shrink: 0; }
+    .gauge-label {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-weight: 800; line-height: 1.05;
+    }
+    .gauge-pct { font-size: 1.55rem; }
+    .gauge-sub { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+
+    .risk-pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 800; color: #fff; letter-spacing: 0.03em; margin-right: 8px;
+    }
+    .risk-pill.ATTACK { background: var(--danger); }
+    .risk-pill.MEDIUM { background: var(--warn); }
+    .risk-pill.SAFE { background: var(--safe); }
+    .cat-tag {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; background: #fff; color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .step-badge-num {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--emerald); color: #fff;
+      font-weight: 800; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .tip-card {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; font-size: 0.88rem; line-height: 1.55; color: #374151;
+    }
+
+    .threat-item {
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-soft);
+      border: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .sev-tag {
+      font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+      color: #fff; text-transform: uppercase;
+    }
+    .sev-Critical { background: #DC2626; }
+    .sev-High { background: #EA580C; }
+    .sev-Medium { background: #D97706; }
+    .sev-None { background: #059669; }
+
+    .progress-track { height: 8px; border-radius: 999px; background: #E5E7EB; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--emerald); transition: width .35s ease; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th {
+      background: var(--surface-soft); text-align: left; padding: 10px 12px;
+      font-weight: 700; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 9px 12px; border-bottom: 1px solid #EEF4F1; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* History Page */
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .stat-val { font-size: 1.9rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .filter-pills { display: flex; gap: 8px; margin: 18px 0 14px 0; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 7px 14px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: #fff; font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      color: var(--text-muted); cursor: pointer;
+    }
+    .filter-pill.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .history-row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 15px 18px; margin-bottom: 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      transition: all .15s;
+    }
+    .history-row:hover { border-color: var(--emerald); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+    .loading-bar {
+      height: 5px; border-radius: 999px; background: var(--emerald-soft); overflow: hidden; margin: 14px 0;
+    }
+    .loading-bar > div {
+      height: 100%; width: 45%; background: var(--emerald); border-radius: 999px;
+      animation: slide 1s infinite ease-in-out;
+    }
+    @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+    .feature-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 18px 0; }
+    .small-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; display: block; }
+
+    @media (max-width: 820px) {
+      .mode-grid, .grid-4, .feature-inputs { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav-center { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="nav-brand" onclick="navigate(state.user ? 'scanner' : 'landing')">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="#0E7A5F"/>
+        <path d="M20 8.5L29.5 12.6V19.6C29.5 25.8 25.4 30.8 20 32.5C14.6 30.8 10.5 25.8 10.5 19.6V12.6L20 8.5Z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M16.2 20.2L18.8 22.8L24.2 17.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="nav-brand-text">Aegis<span>Flow</span></div>
+    </div>
+
+    <nav class="nav-center" id="nav-center" style="display:none;">
+      <button class="nav-tab" id="tab-home" onclick="navigate('landing')">Home</button>
+      <button class="nav-tab" id="tab-scanner" onclick="navigate('scanner')">Scanner</button>
+      <button class="nav-tab" id="tab-history" onclick="navigate('history')">History <span class="nav-badge" id="history-count">0</span></button>
+    </nav>
+
+    <div class="nav-right" id="nav-logged-out">
+      <button class="btn-ghost" onclick="navigate('login')">Sign In</button>
+      <button class="btn-dark-pill" onclick="navigate('signup')">Sign Up</button>
+    </div>
+
+    <div class="nav-right" id="nav-logged-in" style="display:none;">
+      <button class="btn-outline" onclick="toggleLargeText()">Aa Large Text</button>
+      <span class="user-pill" id="nav-user-name">User</span>
+      <button class="btn-ghost" onclick="signOut()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: GET STARTED LANDING -->
+  <section id="view-landing" class="view active">
+    <div class="hero">
+      <div class="hero-icon">
+        <svg width="64" height="64" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="11" fill="#0E7A5F"/>
+          <path d="M20 8.5L29.5 12.6V19.6C29.5 25.8 25.4 30.8 20 32.5C14.6 30.8 10.5 25.8 10.5 19.6V12.6L20 8.5Z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16.2 20.2L18.8 22.8L24.2 17.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 class="hero-title">Aegis<span>Flow</span></h1>
+      <p class="hero-sub">Detect network intrusions, DDoS reflection floods, and suspicious traffic flows in seconds using benchmarked machine learning.</p>
+      <button class="btn-primary hero-cta" onclick="navigate(state.user ? 'scanner' : 'login')">GET STARTED &rarr;</button>
+      <div class="hero-strip">
+        <div class="hero-strip-item">&#128196; CSV Flow Batch</div>
+        <div class="hero-strip-item">&#128269; Single Flow Inspector</div>
+        <div class="hero-strip-item">&#128225; Live Stream Replay</div>
+        <div class="hero-strip-item">&#128202; 4 ML Models (CIC-DDoS2019)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: SIGN IN -->
+  <section id="view-login" class="view">
+    <div class="container-narrow">
+      <div class="auth-card">
+        <svg width="46" height="46" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="11" fill="#0E7A5F"/>
+          <path d="M20 8.5L29.5 12.6V19.6C29.5 25.8 25.4 30.8 20 32.5C14.6 30.8 10.5 25.8 10.5 19.6V12.6L20 8.5Z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16.2 20.2L18.8 22.8L24.2 17.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-sub">Sign in to your personal AegisFlow workspace</p>
+        <div id="login-error" class="error-msg" style="display:none;"></div>
+        <form onsubmit="handleLogin(event)">
+          <div class="field">
+            <label>Email Address</label>
+            <input class="input" id="login-email" type="email" value="rummanch964@gmail.com" required />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input class="input" id="login-pass" type="password" value="Admin@123" required />
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:6px;" type="submit">Sign In &rarr;</button>
+        </form>
+        <div class="auth-footer">
+          Don't have an account? <a class="auth-link" onclick="navigate('signup')">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: SIGN UP -->
+  <section id="view-signup" class="view">
+    <div class="container-narrow">
+      <div class="auth-card">
+        <svg width="46" height="46" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="11" fill="#0E7A5F"/>
+          <path d="M20 8.5L29.5 12.6V19.6C29.5 25.8 25.4 30.8 20 32.5C14.6 30.8 10.5 25.8 10.5 19.6V12.6L20 8.5Z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16.2 20.2L18.8 22.8L24.2 17.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-sub">Get your own private AegisFlow workspace &amp; scan history</p>
+        <div id="signup-error" class="error-msg" style="display:none;"></div>
+        <form onsubmit="handleSignup(event)">
+          <div class="field">
+            <label>Full Name</label>
+            <input class="input" id="su-name" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input class="input" id="su-email" type="email" placeholder="you@university.edu" required />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input class="input" id="su-pass" type="password" placeholder="Minimum 6 characters" required />
+          </div>
+          <div class="field">
+            <label>Confirm Password</label>
+            <input class="input" id="su-pass2" type="password" placeholder="Re-enter password" required />
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:6px;" type="submit">Create Account &rarr;</button>
+        </form>
+        <div class="auth-footer">
+          Already have an account? <a class="auth-link" onclick="navigate('login')">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: THREAT SCANNER -->
+  <section id="view-scanner" class="view">
+    <div class="container">
+      <div class="section-head">
+        <h1>Threat Scanner</h1>
+        <p>Select a mode below to inspect network flow CSVs, test individual flows, replay live traffic, or review ML benchmarks.</p>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card active" id="mode-csv" onclick="setMode('csv')">
+          <div style="font-size:1.3rem;">&#128196;</div>
+          <div class="mode-card-title">CSV / Flow Batch</div>
+          <div class="mode-card-sub">Upload CIC-DDoS2019 CSV</div>
+        </div>
+        <div class="mode-card" id="mode-single" onclick="setMode('single')">
+          <div style="font-size:1.3rem;">&#128269;</div>
+          <div class="mode-card-title">Single Flow</div>
+          <div class="mode-card-sub">Compare all 4 ML models</div>
+        </div>
+        <div class="mode-card" id="mode-live" onclick="setMode('live')">
+          <div style="font-size:1.3rem;">&#128225;</div>
+          <div class="mode-card-title">Live Stream</div>
+          <div class="mode-card-sub">Real-time SOC replay</div>
+        </div>
+        <div class="mode-card" id="mode-bench" onclick="setMode('bench')">
+          <div style="font-size:1.3rem;">&#128202;</div>
+          <div class="mode-card-title">Model Benchmarks</div>
+          <div class="mode-card-sub">DT · RF · SVM · XGBoost</div>
+        </div>
+      </div>
+
+      <!-- PANEL A: CSV UPLOAD -->
+      <div class="card" id="panel-csv">
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('csv-file').click()">
+          <div style="font-size:1.8rem;color:var(--emerald);">&#8682;</div>
+          <div class="dropzone-title" id="dropzone-title">Click to Upload Flow CSV or Drag &amp; Drop</div>
+          <div class="dropzone-sub">Supports CIC-DDoS2019 / CICFlowMeter .csv and .parquet files (Label column optional)</div>
+          <input type="file" id="csv-file" accept=".csv,.parquet" style="display:none;" onchange="handleFilePick(this)" />
+        </div>
+
+        <div id="csv-loading" style="display:none;">
+          <div style="font-size:0.86rem;font-weight:700;color:var(--emerald);">Scanning network flows with XGBoost ensemble...</div>
+          <div class="loading-bar"><div></div></div>
+        </div>
+        <div id="csv-error" class="error-msg" style="display:none;"></div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div>
+            <span class="small-label">BINARY MODEL (NORMAL VS ATTACK)</span>
+            <select class="input" id="sel-bmodel"></select>
+          </div>
+          <div>
+            <span class="small-label">MULTICLASS MODEL (12 CATEGORIES)</span>
+            <select class="input" id="sel-mmodel"></select>
+          </div>
+        </div>
+
+        <div class="row-between">
+          <div>
+            <span class="small-label">QUICK 1-CLICK TEST EXAMPLES (HELD-OUT FLOWS)</span>
+            <div class="demo-chips">
+              <button class="demo-chip" onclick="runDemoScan('balanced')">Balanced 12-Class CSV (1,200) <span class="chip-tag">Labeled</span></button>
+              <button class="demo-chip" onclick="runDemoScan('labeled')">Full Validation CSV (4,238) <span class="chip-tag">Labeled</span></button>
+              <button class="demo-chip" onclick="runDemoScan('unlabeled')">Unlabeled Traffic CSV (4,238) <span class="chip-tag green">Live Mode</span></button>
+            </div>
+          </div>
+          <button class="btn-primary" id="btn-check-csv" onclick="runCsvUpload()" disabled>&#10003; Check Now</button>
+        </div>
+      </div>
+
+      <!-- PANEL B: SINGLE FLOW INSPECTOR -->
+      <div class="card" id="panel-single" style="display:none;">
+        <div class="row-between" style="margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0 0 4px 0;">Single Network Flow Inspector</h3>
+            <div style="font-size:0.85rem;color:var(--text-muted);" id="single-gt-label">Sample a held-out flow from CIC-DDoS2019 and compare all 4 algorithms.</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select class="input" id="single-cat-select" style="width:180px;"></select>
+            <button class="btn-outline" onclick="loadSampleFlow()">Sample Random Flow</button>
+          </div>
+        </div>
+        <div class="feature-inputs" id="single-feature-grid"></div>
+        <div class="row-between">
+          <span style="font-size:0.82rem;color:var(--text-muted);">Edit any flow feature above to test how all 4 models respond.</span>
+          <button class="btn-primary" onclick="runSingleScan()">&#10003; Check Flow Now</button>
+        </div>
+      </div>
+
+      <!-- PANEL C: LIVE STREAM REPLAY -->
+      <div class="card" id="panel-live" style="display:none;">
+        <div class="row-between" style="margin-bottom:16px;">
+          <div>
+            <h3 style="margin:0 0 4px 0;">Live SOC Stream Simulation</h3>
+            <div style="font-size:0.85rem;color:var(--text-muted);">Replays real held-out CIC-DDoS2019 flow batches through XGBoost every second.</div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn-primary" id="btn-live-start" onclick="startLiveStream()">&#9654; Start Stream</button>
+            <button class="btn-outline" id="btn-live-stop" onclick="stopLiveStream()" style="display:none;">&#9632; Stop Stream</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="stat-card"><div class="stat-label">Flows Inspected</div><div class="stat-val" id="live-total">0</div></div>
+          <div class="stat-card"><div class="stat-label">Benign Traffic</div><div class="stat-val" style="color:var(--safe);" id="live-norm">0</div></div>
+          <div class="stat-card"><div class="stat-label">Threats Caught</div><div class="stat-val" style="color:var(--danger);" id="live-att">0</div></div>
+          <div class="stat-card"><div class="stat-label">Threat Ratio</div><div class="stat-val" id="live-ratio">0%</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:16px;">
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:10px;">Real-Time Threat Stream (Flows / Batch)</div>
+            <canvas id="liveChart" height="190"></canvas>
+          </div>
+          <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:16px;max-height:280px;overflow-y:auto;">
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:10px;">Live Security Alerts Feed</div>
+            <div id="live-alerts-feed" style="font-size:0.83rem;color:var(--text-muted);">Click "Start Stream" to begin live flow replay.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL D: MODEL BENCHMARKS -->
+      <div class="card" id="panel-bench" style="display:none;">
+        <div class="row-between" style="margin-bottom:16px;">
+          <div>
+            <h3 style="margin:0 0 4px 0;">4-Algorithm Scientific Benchmark (CIC-DDoS2019)</h3>
+            <div style="font-size:0.85rem;color:var(--text-muted);" id="bench-meta-sub">167,468 train / 41,867 held-out test unique flows · 13 features</div>
+          </div>
+          <div class="filter-pills" style="margin:0;">
+            <button class="filter-pill active" id="bench-btn-bin" onclick="renderBenchmarks('binary')">Binary (Normal vs Attack)</button>
+            <button class="filter-pill" id="bench-btn-mc" onclick="renderBenchmarks('multiclass')">Multiclass (12 Categories)</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:18px;" id="bench-table-wrap"></div>
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:16px;">
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:8px;">Accuracy / Precision / Recall / F1 Comparison</div>
+            <canvas id="benchChart" height="210"></canvas>
+          </div>
+          <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:16px;">
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:8px;">Top Predictive Network-Flow Features (XGBoost)</div>
+            <canvas id="impChart" height="210"></canvas>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:18px;">
+          <div class="row-between" style="margin-bottom:12px;">
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;">Confusion Matrix</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);" id="cm-subtitle">Rows = Actual class · Columns = Predicted class</div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <select class="input" id="cm-model-select" style="width:175px;padding:7px 11px;" onchange="renderConfusionMatrix()"></select>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:600;color:var(--text-muted);cursor:pointer;">
+                <input type="checkbox" id="cm-norm-toggle" checked onchange="renderConfusionMatrix()" /> Normalize (%)
+              </label>
+            </div>
+          </div>
+          <div class="table-wrap" id="cm-table-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: SCAN RESULT REPORT (matches ScamShield result page) -->
+  <section id="view-result" class="view">
+    <div class="container">
+      <div class="row-between" style="margin-bottom:18px;">
+        <button class="btn-ghost" onclick="navigate('scanner')">&larr; Back to Scanner</button>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-outline" id="btn-copy-summary" onclick="copyReportSummary()">&#128203; Copy Incident Report</button>
+          <button class="btn-primary" onclick="navigate('scanner')">&#128269; Scan Another</button>
+        </div>
+      </div>
+
+      <div id="result-hero-box" class="result-hero ATTACK"></div>
+
+      <div class="card">
+        <h3 style="margin:0 0 14px 0;">What You Should Do Next</h3>
+        <div class="grid-3" id="result-tips-grid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 12px 0;" id="result-threats-title">Detected Attack Vectors</h3>
+          <div id="result-threats-list"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 12px 0;">Detection Confidence &amp; Breakdown</h3>
+          <div id="result-gt-box" style="margin-bottom:14px;"></div>
+          <canvas id="resultChart" height="190"></canvas>
+        </div>
+      </div>
+
+      <div class="card" id="result-votes-card" style="display:none;">
+        <h3 style="margin:0 0 12px 0;">4-Algorithm Consensus on This Flow</h3>
+        <div class="table-wrap" id="result-votes-table"></div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:12px;">
+          <h3 style="margin:0;">Flagged Network Flows (Preview)</h3>
+          <span style="font-size:0.82rem;color:var(--text-muted);" id="result-table-sub"></span>
+        </div>
+        <div class="table-wrap" id="result-flows-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 6: SCAN HISTORY (matches ScamShield History page) -->
+  <section id="view-history" class="view">
+    <div class="container">
+      <div class="row-between" style="margin-bottom:18px;">
+        <div>
+          <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.08em;color:var(--emerald);text-transform:uppercase;" id="history-owner">YOUR WORKSPACE</div>
+          <h1 style="margin:2px 0 4px 0;font-size:1.9rem;font-weight:800;">Scan History</h1>
+          <div style="font-size:0.9rem;color:var(--text-muted);">Private to your account. Click any scan to re-open its full threat report.</div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-outline" onclick="clearHistory()">Clear All</button>
+          <button class="btn-primary" onclick="navigate('scanner')">New Scan &rarr;</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-card"><div class="stat-label">Total Scanned</div><div class="stat-val" id="h-total">0</div></div>
+        <div class="stat-card"><div class="stat-label">Attacks Detected</div><div class="stat-val" style="color:var(--danger);" id="h-att">0</div></div>
+        <div class="stat-card"><div class="stat-label">Medium / Caution</div><div class="stat-val" style="color:var(--warn);" id="h-med">0</div></div>
+        <div class="stat-card"><div class="stat-label">Likely Safe</div><div class="stat-val" style="color:var(--safe);" id="h-safe">0</div></div>
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-pill active" id="hf-ALL" onclick="setHistoryFilter('ALL')">All Scans</button>
+        <button class="filter-pill" id="hf-ATTACK" onclick="setHistoryFilter('ATTACK')">ATTACK</button>
+        <button class="filter-pill" id="hf-MEDIUM" onclick="setHistoryFilter('MEDIUM')">MEDIUM</button>
+        <button class="filter-pill" id="hf-SAFE" onclick="setHistoryFilter('SAFE')">SAFE</button>
+      </div>
+
+      <div id="history-list"></div>
+    </div>
+  </section>
+
+<script>
+const state = {
+  user: JSON.parse(localStorage.getItem('aegisflow_user') || 'null'),
+  overview: null,
+  history: [],
+  historyFilter: 'ALL',
+  currentReport: null,
+  selectedFile: null,
+  singleFlow: null,
+  liveTimer: null,
+  liveStats: { total: 0, norm: 0, att: 0, labels: [], normSeries: [], attSeries: [] },
+  charts: {},
+};
+
+const CAT_COLORS = {
+  Normal: '#0E7A5F', DrDoS_DNS: '#DC2626', DrDoS_LDAP: '#EA580C', DrDoS_MSSQL: '#D97706',
+  DrDoS_NetBIOS: '#7C3AED', DrDoS_NTP: '#DB2777', DrDoS_SNMP: '#0891B2', DrDoS_SSDP: '#0D9488',
+  DrDoS_UDP: '#2563EB', Syn: '#B91C1C', TFTP: '#4F46E5', 'UDP-lag': '#CA8A04'
+};
+
+async function init() {
+  const res = await fetch('/api/overview');
+  state.overview = await res.json();
+  populateModelSelectors();
+  populateCategorySelect();
+  updateNavbar();
+  if (state.user) {
+    await refreshHistory();
+    navigate('scanner');
+  } else {
+    navigate('landing');
+  }
+}
+
+function updateNavbar() {
+  const loggedIn = Boolean(state.user);
+  document.getElementById('nav-center').style.display = loggedIn ? 'flex' : 'none';
+  document.getElementById('nav-logged-in').style.display = loggedIn ? 'flex' : 'none';
+  document.getElementById('nav-logged-out').style.display = loggedIn ? 'none' : 'flex';
+  if (loggedIn) {
+    document.getElementById('nav-user-name').textContent = state.user.full_name;
+    document.getElementById('history-owner').textContent = `${state.user.full_name.toUpperCase()}'S ACCOUNT`;
+  }
+}
+
+function navigate(view) {
+  stopLiveStream();
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById(`view-${view}`);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (view === 'landing') document.getElementById('tab-home')?.classList.add('active');
+  if (view === 'scanner' || view === 'result') document.getElementById('tab-scanner')?.classList.add('active');
+  if (view === 'history') {
+    document.getElementById('tab-history')?.classList.add('active');
+    renderHistory();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleLargeText() {
+  document.body.classList.toggle('large-text');
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const err = document.getElementById('login-error');
+  err.style.display = 'none';
+  const r = await fetch('/api/auth/login', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: document.getElementById('login-email').value,
+      password: document.getElementById('login-pass').value,
+    })
+  });
+  const d = await r.json();
+  if (!r.ok) { err.textContent = d.error; err.style.display = 'block'; return; }
+  state.user = d.user;
+  localStorage.setItem('aegisflow_user', JSON.stringify(d.user));
+  updateNavbar();
+  await refreshHistory();
+  navigate('scanner');
+}
+
+async function handleSignup(e) {
+  e.preventDefault();
+  const err = document.getElementById('signup-error');
+  err.style.display = 'none';
+  const p1 = document.getElementById('su-pass').value;
+  const p2 = document.getElementById('su-pass2').value;
+  if (p1 !== p2) { err.textContent = 'Passwords do not match.'; err.style.display = 'block'; return; }
+  const r = await fetch('/api/auth/signup', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      full_name: document.getElementById('su-name').value,
+      email: document.getElementById('su-email').value,
+      password: p1,
+    })
+  });
+  const d = await r.json();
+  if (!r.ok) { err.textContent = d.error; err.style.display = 'block'; return; }
+  state.user = d.user;
+  localStorage.setItem('aegisflow_user', JSON.stringify(d.user));
+  updateNavbar();
+  await refreshHistory();
+  navigate('scanner');
+}
+
+function signOut() {
+  stopLiveStream();
+  state.user = null;
+  state.history = [];
+  localStorage.removeItem('aegisflow_user');
+  updateNavbar();
+  navigate('landing');
+}
+
+function setMode(mode) {
+  stopLiveStream();
+  ['csv', 'single', 'live', 'bench'].forEach(m => {
+    document.getElementById(`mode-${m}`).classList.toggle('active', m === mode);
+    document.getElementById(`panel-${m}`).style.display = m === mode ? 'block' : 'none';
+  });
+  if (mode === 'single' && !state.singleFlow) loadSampleFlow();
+  if (mode === 'bench') renderBenchmarks('binary');
+}
+
+function populateModelSelectors() {
+  const models = state.overview.meta.models_trained;
+  const best = state.overview.best_models;
+  const bSel = document.getElementById('sel-bmodel');
+  const mSel = document.getElementById('sel-mmodel');
+  bSel.innerHTML = models.map(m => `<option value="${m}" ${m === best.binary ? 'selected' : ''}>${m}${m === best.binary ? ' (Best)' : ''}</option>`).join('');
+  mSel.innerHTML = models.map(m => `<option value="${m}" ${m === best.multiclass ? 'selected' : ''}>${m}${m === best.multiclass ? ' (Best)' : ''}</option>`).join('');
+}
+
+function populateCategorySelect() {
+  const sel = document.getElementById('single-cat-select');
+  const cats = ['Any', ...state.overview.meta.class_names];
+  sel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+}
+
+// Drag & Drop CSV
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag');
+  if (e.dataTransfer.files.length) {
+    state.selectedFile = e.dataTransfer.files[0];
+    document.getElementById('dropzone-title').textContent = `Selected: ${state.selectedFile.name} (${(state.selectedFile.size/1024).toFixed(1)} KB)`;
+    document.getElementById('btn-check-csv').disabled = false;
+  }
+});
+function handleFilePick(input) {
+  if (input.files.length) {
+    state.selectedFile = input.files[0];
+    document.getElementById('dropzone-title').textContent = `Selected: ${state.selectedFile.name} (${(state.selectedFile.size/1024).toFixed(1)} KB)`;
+    document.getElementById('btn-check-csv').disabled = false;
+  }
+}
+
+async function runCsvUpload() {
+  if (!state.selectedFile) return;
+  const fd = new FormData();
+  fd.append('file', state.selectedFile);
+  await submitCsvForm(fd);
+}
+
+async function runDemoScan(demoKey) {
+  const fd = new FormData();
+  fd.append('demo', demoKey);
+  await submitCsvForm(fd);
+}
+
+async function submitCsvForm(fd) {
+  const err = document.getElementById('csv-error');
+  const load = document.getElementById('csv-loading');
+  err.style.display = 'none';
+  load.style.display = 'block';
+  fd.append('email', state.user ? state.user.email : '');
+  fd.append('binary_model', document.getElementById('sel-bmodel').value);
+  fd.append('multi_model', document.getElementById('sel-mmodel').value);
+  try {
+    const r = await fetch('/api/scan/csv', { method: 'POST', body: fd });
+    const d = await r.json();
+    if (!r.ok) { err.textContent = d.error || 'Scan failed'; err.style.display = 'block'; return; }
+    await refreshHistory();
+    openReport(d);
+  } finally {
+    load.style.display = 'none';
+  }
+}
+
+// Single Flow Inspector
+async function loadSampleFlow() {
+  const cat = document.getElementById('single-cat-select').value || 'Any';
+  const r = await fetch(`/api/sample-flow?category=${encodeURIComponent(cat)}`);
+  const d = await r.json();
+  state.singleFlow = d;
+  document.getElementById('single-gt-label').innerHTML = `Sampled held-out flow &middot; Ground-Truth Label: <code style="color:var(--emerald);font-weight:700;">${d.true_label}</code>`;
+  const grid = document.getElementById('single-feature-grid');
+  grid.innerHTML = Object.entries(d.features).map(([k, v]) => `
+    <div>
+      <span class="small-label">${k}</span>
+      <input class="input" type="number" step="any" data-feat="${k}" value="${v}" />
+    </div>
+  `).join('');
+}
+
+async function runSingleScan() {
+  const feats = {};
+  document.querySelectorAll('#single-feature-grid input[data-feat]').forEach(inp => {
+    feats[inp.dataset.feat] = parseFloat(inp.value || '0');
+  });
+  const r = await fetch('/api/scan/single', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: state.user ? state.user.email : '',
+      true_label: state.singleFlow ? state.singleFlow.true_label : null,
+      features: feats,
+    })
+  });
+  const d = await r.json();
+  await refreshHistory();
+  openReport(d);
+}
+
+// Live Stream Simulation
+function startLiveStream() {
+  stopLiveStream();
+  state.liveStats = { total: 0, norm: 0, att: 0, labels: [], normSeries: [], attSeries: [] };
+  document.getElementById('live-alerts-feed').innerHTML = '';
+  document.getElementById('btn-live-start').style.display = 'none';
+  document.getElementById('btn-live-stop').style.display = 'inline-flex';
+  const ctx = document.getElementById('liveChart').getContext('2d');
+  if (state.charts.live) state.charts.live.destroy();
+  state.charts.live = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [
+        { label: 'Malicious Flows', data: [], borderColor: '#DC2626', backgroundColor: 'rgba(220,38,38,0.14)', fill: true, tension: 0.35 },
+        { label: 'Benign Flows', data: [], borderColor: '#0E7A5F', backgroundColor: 'rgba(14,122,95,0.12)', fill: true, tension: 0.35 },
+      ]
+    },
+    options: { responsive: true, animation: false, scales: { y: { beginAtZero: true } } }
+  });
+  pullLiveBatch();
+  state.liveTimer = setInterval(pullLiveBatch, 1100);
+}
+
+function stopLiveStream() {
+  if (state.liveTimer) { clearInterval(state.liveTimer); state.liveTimer = null; }
+  const s = document.getElementById('btn-live-start');
+  const e = document.getElementById('btn-live-stop');
+  if (s) s.style.display = 'inline-flex';
+  if (e) e.style.display = 'none';
+}
+
+async function pullLiveBatch() {
+  const r = await fetch('/api/live-batch?size=60');
+  const d = await r.json();
+  const st = state.liveStats;
+  st.total += d.total; st.norm += d.normal; st.att += d.attacks;
+  document.getElementById('live-total').textContent = st.total.toLocaleString();
+  document.getElementById('live-norm').textContent = st.norm.toLocaleString();
+  document.getElementById('live-att').textContent = st.att.toLocaleString();
+  document.getElementById('live-ratio').textContent = `${((st.att / Math.max(st.total, 1)) * 100).toFixed(1)}%`;
+
+  st.labels.push(d.time); st.attSeries.push(d.attacks); st.normSeries.push(d.normal);
+  if (st.labels.length > 15) { st.labels.shift(); st.attSeries.shift(); st.normSeries.shift(); }
+  state.charts.live.data.labels = [...st.labels];
+  state.charts.live.data.datasets[0].data = [...st.attSeries];
+  state.charts.live.data.datasets[1].data = [...st.normSeries];
+  state.charts.live.update();
+
+  const feed = document.getElementById('live-alerts-feed');
+  d.alerts.slice(0, 4).forEach(al => {
+    const div = document.createElement('div');
+    div.className = 'threat-item';
+    div.style.padding = '8px 11px';
+    div.innerHTML = `<span class="sev-tag sev-${al.severity}">${al.severity}</span> <b>${al.category}</b> &middot; ${al.probability}% conf &middot; <span class="mono">${al.flow_pkts_s} pkt/s</span> <span style="float:right;color:var(--text-muted);">${al.time}</span>`;
+    feed.prepend(div);
+  });
+  while (feed.children.length > 25) feed.removeChild(feed.lastChild);
+}
+
+// Benchmarks
+let currentBenchTask = 'binary';
+function renderBenchmarks(task) {
+  currentBenchTask = task;
+  document.getElementById('bench-btn-bin').classList.toggle('active', task === 'binary');
+  document.getElementById('bench-btn-mc').classList.toggle('active', task === 'multiclass');
+  const res = state.overview.results[task];
+  const best = state.overview.best_models[task];
+  const models = Object.keys(res);
+
+  const cmSel = document.getElementById('cm-model-select');
+  const prevModel = cmSel.value;
+  cmSel.innerHTML = models.map(m => `<option value="${m}" ${(prevModel ? m === prevModel : m === best) ? 'selected' : ''}>${m}${m === best ? ' (Best)' : ''}</option>`).join('');
+  renderConfusionMatrix();
+
+  document.getElementById('bench-table-wrap').innerHTML = `
+    <table>
+      <thead><tr><th>Algorithm</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Train (s)</th><th>Predict (s)</th><th>Status</th></tr></thead>
+      <tbody>
+        ${models.map(m => {
+          const x = res[m];
+          return `<tr>
+            <td><b>${m}</b></td>
+            <td>${(x.accuracy*100).toFixed(2)}%</td>
+            <td>${(x.precision*100).toFixed(2)}%</td>
+            <td>${(x.recall*100).toFixed(2)}%</td>
+            <td><b>${(x.f1*100).toFixed(2)}%</b></td>
+            <td>${x.train_time_sec}s</td>
+            <td>${x.predict_time_sec}s</td>
+            <td>${m === best ? '<span class="chip-tag green">Active Best</span>' : '<span style="color:var(--text-muted);">Benchmarked</span>'}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+
+  if (state.charts.bench) state.charts.bench.destroy();
+  state.charts.bench = new Chart(document.getElementById('benchChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Accuracy', 'Precision', 'Recall', 'F1-Score'],
+      datasets: models.map((m, i) => ({
+        label: m,
+        data: [res[m].accuracy, res[m].precision, res[m].recall, res[m].f1].map(v => +(v*100).toFixed(2)),
+        backgroundColor: ['#0E7A5F', '#2563EB', '#D97706', '#0D9488'][i % 4],
+        borderRadius: 6,
+      }))
+    },
+    options: { responsive: true, scales: { y: { min: task === 'binary' ? 98 : 60, max: 100 } } }
+  });
+
+  const imp = state.overview.feature_importance[task].XGBoost || Object.values(state.overview.feature_importance[task])[0];
+  const entries = Object.entries(imp).slice(0, 10);
+  if (state.charts.imp) state.charts.imp.destroy();
+  state.charts.imp = new Chart(document.getElementById('impChart'), {
+    type: 'bar',
+    data: {
+      labels: entries.map(e => e[0]),
+      datasets: [{ label: 'Importance', data: entries.map(e => e[1]), backgroundColor: '#0E7A5F', borderRadius: 6 }]
+    },
+    options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } } }
+  });
+}
+
+function renderConfusionMatrix() {
+  const task = currentBenchTask;
+  const model = document.getElementById('cm-model-select').value || state.overview.best_models[task];
+  const norm = document.getElementById('cm-norm-toggle').checked;
+  const cm = state.overview.results[task][model].confusion_matrix;
+  const labels = task === 'binary' ? ['Normal', 'Attack'] : state.overview.meta.class_names;
+  document.getElementById('cm-subtitle').textContent = `${model} (${task === 'binary' ? 'Binary 2×2' : 'Multiclass 12×12'}) · Rows = Actual · Columns = Predicted`;
+
+  const header = `<thead><tr><th>Actual \\ Predicted</th>${labels.map(l => `<th style="text-align:center;">${l}</th>`).join('')}</tr></thead>`;
+  const body = cm.map((row, i) => {
+    const rowSum = row.reduce((a, b) => a + b, 0) || 1;
+    const cells = row.map((val, j) => {
+      const pct = val / rowSum;
+      const alpha = Math.min(0.88, Math.max(0.03, pct * 0.85));
+      const bg = i === j
+        ? `rgba(14, 122, 95, ${alpha.toFixed(2)})`
+        : (val > 0 ? `rgba(220, 38, 38, ${Math.min(0.65, pct * 0.9 + 0.08).toFixed(2)})` : '#FFFFFF');
+      const fg = (i === j && pct > 0.45) || (i !== j && pct > 0.45) ? '#FFFFFF' : '#111827';
+      const txt = norm ? `${(pct * 100).toFixed(1)}%<br><span style="font-size:0.72rem;opacity:0.8;">(${val.toLocaleString()})</span>` : val.toLocaleString();
+      return `<td style="text-align:center;background:${bg};color:${fg};font-weight:${i === j ? 700 : 500};line-height:1.25;">${txt}</td>`;
+    }).join('');
+    return `<tr><th style="background:var(--surface-soft);">${labels[i]}</th>${cells}</tr>`;
+  }).join('');
+
+  document.getElementById('cm-table-wrap').innerHTML = `<table>${header}<tbody>${body}</tbody></table>`;
+}
+
+// Render Scan Result Report
+function openReport(rep) {
+  state.currentReport = rep;
+  const hero = document.getElementById('result-hero-box');
+  hero.className = `result-hero ${rep.risk_level}`;
+  const color = rep.risk_level === 'ATTACK' ? '#DC2626' : (rep.risk_level === 'MEDIUM' ? '#D97706' : '#059669');
+  const circ = 2 * Math.PI * 44;
+  const dash = circ * (1 - rep.risk_score / 100);
+
+  hero.innerHTML = `
+    <div class="gauge-wrap">
+      <svg width="108" height="108" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="9"/>
+        <circle cx="50" cy="50" r="44" fill="none" stroke="${color}" stroke-width="9"
+                stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dash}"
+                transform="rotate(-90 50 50)"/>
+      </svg>
+      <div class="gauge-label" style="color:${color};">
+        <span class="gauge-pct">${rep.risk_score}%</span>
+        <span class="gauge-sub">RISK</span>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px;">
+      <div style="margin-bottom:8px;">
+        <span class="risk-pill ${rep.risk_level}">${rep.risk_badge}</span>
+        <span class="cat-tag">${rep.top_attack}</span>
+        <span class="cat-tag">${rep.mode}</span>
+      </div>
+      <div style="font-size:1.05rem;font-weight:700;line-height:1.5;margin-bottom:8px;">${rep.headline}</div>
+      <div style="font-size:0.84rem;color:var(--text-muted);">
+        Source: <b>${rep.source}</b> &middot; Scanned <b>${rep.total_flows.toLocaleString()}</b> flows in <b>${rep.elapsed_sec}s</b> &middot;
+        Engine: <code>${rep.binary_model}</code> / <code>${rep.multi_model}</code>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('result-tips-grid').innerHTML = rep.mitigation_tips.map((t, i) => `
+    <div class="tip-card">
+      <div class="step-badge-num">${i + 1}</div>
+      <div>${t}</div>
+    </div>
+  `).join('');
+
+  const tList = document.getElementById('result-threats-list');
+  document.getElementById('result-threats-title').textContent = `Detected Attack Vectors (${rep.detected_threats.length})`;
+  if (!rep.detected_threats.length) {
+    tList.innerHTML = `<div class="threat-item" style="background:var(--safe-bg);border-color:var(--safe-border);color:var(--safe);font-weight:700;">No malicious vectors detected — traffic is benign.</div>`;
+  } else {
+    tList.innerHTML = rep.detected_threats.map(th => `
+      <div class="threat-item">
+        <div class="row-between">
+          <div><b>${th.category}</b> <span style="color:var(--text-muted);font-size:0.82rem;">(${th.count.toLocaleString()} flows &middot; ${th.share}%)</span></div>
+          <span class="sev-tag sev-${th.severity}">${th.severity}</span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">${th.description}</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${th.avg_confidence}%;background:${CAT_COLORS[th.category] || '#0E7A5F'};"></div></div>
+      </div>
+    `).join('');
+  }
+
+  const gtBox = document.getElementById('result-gt-box');
+  if (rep.ground_truth) {
+    const g = rep.ground_truth;
+    gtBox.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+        <div class="threat-item" style="margin:0;"><div class="small-label">BINARY ACCURACY</div><b style="font-size:1.15rem;color:var(--emerald);">${g.binary_accuracy}%</b></div>
+        <div class="threat-item" style="margin:0;"><div class="small-label">ATTACK RECALL</div><b style="font-size:1.15rem;color:var(--emerald);">${g.attack_recall}%</b></div>
+        <div class="threat-item" style="margin:0;"><div class="small-label">12-CLASS ACCURACY</div><b style="font-size:1.15rem;">${g.multiclass_accuracy}%</b></div>
+        <div class="threat-item" style="margin:0;"><div class="small-label">MACRO F1-SCORE</div><b style="font-size:1.15rem;">${g.macro_f1}%</b></div>
+      </div>
+    `;
+  } else {
+    gtBox.innerHTML = `<div style="font-size:0.84rem;color:var(--text-muted);">Normal: <b>${rep.normal_flows.toLocaleString()}</b> &middot; Malicious: <b style="color:var(--danger);">${rep.attack_flows.toLocaleString()}</b></div>`;
+  }
+
+  const labels = Object.keys(rep.category_counts);
+  const vals = Object.values(rep.category_counts);
+  if (state.charts.result) state.charts.result.destroy();
+  state.charts.result = new Chart(document.getElementById('resultChart'), {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data: vals, backgroundColor: labels.map(l => CAT_COLORS[l] || '#0E7A5F'), borderWidth: 2 }] },
+    options: { responsive: true, cutout: '58%', plugins: { legend: { position: 'right' } } }
+  });
+
+  const vCard = document.getElementById('result-votes-card');
+  if (rep.model_votes && rep.model_votes.length) {
+    vCard.style.display = 'block';
+    document.getElementById('result-votes-table').innerHTML = `
+      <table>
+        <thead><tr><th>Algorithm</th><th>Verdict</th><th>Attack Probability</th><th>Predicted Category</th><th>Confidence</th></tr></thead>
+        <tbody>
+          ${rep.model_votes.map(v => `
+            <tr>
+              <td><b>${v.model}</b></td>
+              <td><span class="sev-tag ${v.prediction === 'Attack' ? 'sev-Critical' : 'sev-None'}">${v.prediction}</span></td>
+              <td>${v.probability}%</td>
+              <td><b>${v.category}</b></td>
+              <td>${v.confidence}%</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  } else {
+    vCard.style.display = 'none';
+  }
+
+  const rows = rep.sample_rows || [];
+  document.getElementById('result-table-sub').textContent = `Showing top ${rows.length} of ${rep.total_flows.toLocaleString()} flows`;
+  if (rows.length) {
+    const cols = Object.keys(rows[0]);
+    document.getElementById('result-flows-table').innerHTML = `
+      <table>
+        <thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${rows.map(r => `<tr>${cols.map(c => {
+            let val = r[c];
+            if (c === 'Attack Probability' && typeof val === 'number') val = (val * 100).toFixed(1) + '%';
+            else if (typeof val === 'number') val = Number.isInteger(val) ? val.toLocaleString() : val.toFixed(2);
+            return `<td>${val ?? ''}</td>`;
+          }).join('')}</tr>`).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+  navigate('result');
+}
+
+function copyReportSummary() {
+  const r = state.currentReport;
+  if (!r) return;
+  const txt = `AegisFlow Security Alert\nSource: ${r.source}\nRisk: ${r.risk_score}% (${r.risk_badge})\nFlows: ${r.total_flows} total | ${r.attack_flows} malicious | Top Vector: ${r.top_attack}\nRecommended Action: ${r.mitigation_tips[0]}`;
+  navigator.clipboard?.writeText(txt);
+  const btn = document.getElementById('btn-copy-summary');
+  btn.textContent = '✓ Copied Incident Report!';
+  setTimeout(() => { btn.innerHTML = '&#128203; Copy Incident Report'; }, 2200);
+}
+
+// History
+async function refreshHistory() {
+  if (!state.user) return;
+  const r = await fetch(`/api/history?email=${encodeURIComponent(state.user.email)}`);
+  const d = await r.json();
+  state.history = d.history || [];
+  document.getElementById('history-count').textContent = state.history.length;
+}
+
+function setHistoryFilter(f) {
+  state.historyFilter = f;
+  ['ALL', 'ATTACK', 'MEDIUM', 'SAFE'].forEach(k => document.getElementById(`hf-${k}`).classList.toggle('active', k === f));
+  renderHistory();
+}
+
+function renderHistory() {
+  const h = state.history;
+  document.getElementById('h-total').textContent = h.length;
+  document.getElementById('h-att').textContent = h.filter(x => x.risk_level === 'ATTACK').length;
+  document.getElementById('h-med').textContent = h.filter(x => x.risk_level === 'MEDIUM').length;
+  document.getElementById('h-safe').textContent = h.filter(x => x.risk_level === 'SAFE').length;
+
+  const flt = state.historyFilter === 'ALL' ? h : h.filter(x => x.risk_level === state.historyFilter);
+  const list = document.getElementById('history-list');
+  if (!flt.length) {
+    list.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">No scans in this category yet. Click <b>New Scan &rarr;</b> to run your first detection.</div>`;
+    return;
+  }
+  list.innerHTML = flt.map((item, idx) => `
+    <div class="history-row" onclick="openReport(state.history.find(x => x.id === '${item.id}'))">
+      <div>
+        <div style="margin-bottom:5px;">
+          <span class="risk-pill ${item.risk_level}">${item.risk_level} &middot; ${item.risk_score}%</span>
+          <span class="cat-tag">${item.top_attack}</span>
+          <span class="cat-tag">${item.mode}</span>
+        </div>
+        <div style="font-size:0.9rem;font-weight:600;">${item.source} &mdash; ${item.attack_flows.toLocaleString()} / ${item.total_flows.toLocaleString()} suspicious flows</div>
+      </div>
+      <div style="font-size:0.82rem;color:var(--text-muted);white-space:nowrap;">${item.timestamp} &rarr;</div>
+    </div>
+  `).join('');
+}
+
+async function clearHistory() {
+  if (!state.user) return;
+  await fetch('/api/history/clear', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: state.user.email })
+  });
+  await refreshHistory();
+  renderHistory();
+}
+
+init();
+</script>
+</body>
+</html>
